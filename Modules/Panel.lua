@@ -20,7 +20,6 @@ local LINKS = {
 	},
 }
 local CHECKBOX_ART = "Interface\\Buttons\\UI-CheckBox-"
-local CLOSE_BUTTON_ART = "Interface\\Buttons\\UI-Panel-MinimizeButton-"
 
 local DRAWER_WIDTH = 300
 local DRAWER_OFFSET_Y = 0
@@ -64,25 +63,6 @@ local drawer, settingsButton
 local isDrawerDocked, isDrawerOnRight = false, false
 local optionRows = {}
 
-local function SkinClassicCloseButton(closeButton)
-	closeButton:SetNormalTexture(CLOSE_BUTTON_ART .. "Up")
-	closeButton:SetPushedTexture(CLOSE_BUTTON_ART .. "Down")
-	closeButton:SetHighlightTexture(CLOSE_BUTTON_ART .. "Highlight", "ADD")
-	closeButton:SetSize(32, 32)
-end
-
-local function ShowNewBadge(row)
-	if row.newBadge then
-		row.newBadge:SetShown(not addon.settings[row.option.key .. "Tried"])
-	end
-end
-
-local function MarkOptionTried(option)
-	if option.isNew then
-		addon.settings[option.key .. "Tried"] = true
-	end
-end
-
 -- Option rows -------------------------------------------------------------------------------
 
 local function IsOptionAvailable(option)
@@ -115,9 +95,6 @@ end
 local function CheckRow_OnClick(row)
 	local isChecked = row:GetChecked()
 	PlaySound(isChecked and SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON or SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_OFF)
-	if isChecked then
-		MarkOptionTried(row.option)
-	end
 	addon.SetOption(row.option.key, isChecked)
 end
 
@@ -125,20 +102,12 @@ local function RefreshCheckRow(row)
 	row:SetChecked(addon.settings[row.option.key])
 	row:SetEnabled(row.isAvailable)
 	row.label:SetFontObject(row.isAvailable and GameFontHighlight or GameFontDisable)
-	ShowNewBadge(row)
 end
 
 local function SetCheckboxTexture(texture)
 	texture:ClearAllPoints()
 	texture:SetPoint("LEFT")
 	texture:SetSize(CHECKBOX_SIZE, CHECKBOX_SIZE)
-end
-
-local function CreateNewBadge(row)
-	local badge = row:CreateFontString(nil, "ARTWORK", "GameFontGreenSmall")
-	badge:SetPoint("LEFT", row.label, "RIGHT", 6, 0)
-	badge:SetText(L.NEW_BADGE)
-	return badge
 end
 
 local function CreateCheckRow(option, offsetY)
@@ -164,9 +133,6 @@ local function CreateCheckRow(option, offsetY)
 	row.label = row:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
 	row.label:SetPoint("LEFT", CHECKBOX_SIZE + 4, 0)
 	row.label:SetText(option.label)
-	if option.isNew then
-		row.newBadge = CreateNewBadge(row)
-	end
 
 	row:SetScript("OnClick", CheckRow_OnClick)
 	row:SetScript("OnEnter", CheckRow_OnEnter)
@@ -203,7 +169,6 @@ local function RefreshSliderRow(row)
 	row.track:EnableMouse(row.isAvailable)
 	row.track:SetAlpha(row.isAvailable and 1 or 0.5)
 	row.label:SetFontObject(row.isAvailable and GameFontHighlight or GameFontDisable)
-	ShowNewBadge(row)
 end
 
 local function MovesDrawer(option)
@@ -226,7 +191,6 @@ local function Track_OnUpdate(track)
 	local cursorX = GetCursorPosition() / drawer:GetEffectiveScale()
 	local value = RoundToStep(option, (cursorX - row.dragOrigin) / row.dragSlope)
 	if value ~= addon.settings[option.key] then
-		MarkOptionTried(option)
 		addon.SetOption(option.key, value)
 	end
 end
@@ -263,9 +227,6 @@ local function CreateSliderRow(option, offsetY)
 	row.label = row:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
 	row.label:SetPoint("TOPLEFT", 4, -2)
 	row.label:SetText(option.label)
-	if option.isNew then
-		row.newBadge = CreateNewBadge(row)
-	end
 
 	row.valueText = row:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
 	row.valueText:SetPoint("TOPRIGHT", -4, -3)
@@ -338,7 +299,7 @@ local function CreateLinkWindow()
 	linkTitle:SetPoint("LEFT", linkLogo, "RIGHT", 6, 0)
 
 	local closeButton = CreateFrame("Button", nil, linkWindow, "UIPanelCloseButton")
-	SkinClassicCloseButton(closeButton)
+	addon.SkinCloseButton(closeButton)
 	closeButton:SetPoint("TOPRIGHT", 2, 2)
 	closeButton:SetScript("OnClick", CloseLinkWindow)
 
@@ -461,53 +422,6 @@ local function CreateLinksFooter(offsetY)
 	return offsetY - 24
 end
 
--- Smart sorting tip -------------------------------------------------------------------------
-
-local function MarkSmartSortingTipSeen()
-	addon.settings.smartSortingTipSeen = true
-end
-
-local smartSortingTip = {
-	text = L.SMARTSORT_TIP,
-	buttonStyle = HelpTip.ButtonStyle.Close,
-	targetPoint = HelpTip.Point.RightEdgeCenter,
-	offsetX = 4,
-	system = "ClassicFriends",
-	onAcknowledgeCallback = MarkSmartSortingTipSeen,
-}
-
-local function ShowSmartSortingTip()
-	local settings = addon.settings
-	if settings.smartSortingTipSeen or settings.smartSorting or not addon.IsEnabled() then
-		return
-	end
-	HelpTip:Show(FriendsFrame, smartSortingTip, settingsButton)
-end
-
-local function HideSmartSortingTip()
-	MarkSmartSortingTipSeen()
-	HelpTip:Hide(FriendsFrame, smartSortingTip.text)
-end
-
--- New options -------------------------------------------------------------------------------
-
-local function HasUnseenNewOptions()
-	for _, option in ipairs(addon.options) do
-		if option.isNew and not addon.settings[option.key .. "Seen"] then
-			return true
-		end
-	end
-	return false
-end
-
-function addon.MarkNewOptionsSeen()
-	for _, option in ipairs(addon.options) do
-		if option.isNew then
-			addon.settings[option.key .. "Seen"] = true
-		end
-	end
-end
-
 -- Drawer ------------------------------------------------------------------------------------
 
 function addon.RefreshPanel()
@@ -573,7 +487,7 @@ local function CreateDrawer()
 	titleHoverArea:SetScript("OnLeave", GameTooltip_Hide)
 
 	local closeButton = CreateFrame("Button", nil, drawer, "UIPanelCloseButton")
-	SkinClassicCloseButton(closeButton)
+	addon.SkinCloseButton(closeButton)
 	closeButton:SetPoint("TOPRIGHT", -6, -6)
 	closeButton:SetScript("OnClick", function()
 		PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_OFF)
@@ -598,8 +512,6 @@ local function CreateDrawer()
 	drawer:SetHeight(-offsetY + 12)
 
 	drawer:SetScript("OnShow", function()
-		HideSmartSortingTip()
-		addon.MarkNewOptionsSeen()
 		addon.RefreshPanel()
 		PlaySound(SOUNDKIT.IG_MAINMENU_OPEN)
 	end)
@@ -637,18 +549,14 @@ end
 
 -- Settings button ---------------------------------------------------------------------------
 
-local function FriendsFrame_OnShow()
-	if addon.IsEnabled() and HasUnseenNewOptions() and not addon.IsPanelShown() then
-		ShowDrawer()
-	else
-		ShowSmartSortingTip()
-	end
-end
-
 local function FriendsFrame_OnHide()
 	if addon.IsPanelShown() and isDrawerDocked then
 		drawer:Hide()
 	end
+end
+
+function addon.SetSettingsButtonShown(isShown)
+	settingsButton:SetShown(isShown)
 end
 
 function addon.CreateSettingsButton()
@@ -691,6 +599,5 @@ function addon.CreateSettingsButton()
 	end)
 	settingsButton:SetScript("OnLeave", GameTooltip_Hide)
 
-	FriendsFrame:HookScript("OnShow", FriendsFrame_OnShow)
 	FriendsFrame:HookScript("OnHide", FriendsFrame_OnHide)
 end

@@ -9,6 +9,10 @@ local SEARCH_DELAY = 0.15
 local searchBar, searchBox, noResultsText
 local searchWords, searchTimer
 
+-- Blizzard's last complete list and its searchable texts, reused until Blizzard updates the list.
+local allEntries
+local searchableTextsByEntry = {}
+
 local function AddSearchableText(searchableTexts, text)
 	if type(text) ~= "string" or text == "" or issecretvalue(text) then
 		return
@@ -47,7 +51,11 @@ local function GetSearchableTexts(friendData)
 end
 
 local function MatchesSearch(friendData)
-	local searchableTexts = GetSearchableTexts(friendData)
+	local searchableTexts = searchableTextsByEntry[friendData]
+	if not searchableTexts then
+		searchableTexts = GetSearchableTexts(friendData)
+		searchableTextsByEntry[friendData] = searchableTexts
+	end
 	for _, word in ipairs(searchWords) do
 		local isWordFound = false
 		for _, text in ipairs(searchableTexts) do
@@ -75,8 +83,18 @@ local function IsOnPlayerFaction(gameInfo)
 	return faction ~= nil and not issecretvalue(faction) and faction == UnitFactionGroup("player")
 end
 
-local function GetInvitePriority(friendData)
-	if friendData.buttonType == FRIENDS_BUTTON_TYPE_WOW then
+-- Friend info tables are large: friends known to be offline from their position are never looked up.
+local function GetLastOnlineIndexes()
+	local _, numOnline, numFavorites, numFavoritesOnline = BNGetNumFriends()
+	return numFavorites + numOnline - numFavoritesOnline, C_FriendList.GetNumOnlineFriends() or 0
+end
+
+local function GetInvitePriority(friendData, lastOnlineBattleNet, lastOnlineCharacter)
+	local isBattleNet = friendData.buttonType == FRIENDS_BUTTON_TYPE_BNET
+	if friendData.id > (isBattleNet and lastOnlineBattleNet or lastOnlineCharacter) then
+		return OTHER_GAME
+	end
+	if not isBattleNet then
 		local friendInfo = C_FriendList.GetFriendInfoByIndex(friendData.id)
 		return friendInfo and friendInfo.connected and CAN_INVITE or OTHER_GAME
 	end
@@ -96,25 +114,25 @@ local function InsertFriends(dataProvider, friends, smartSorting)
 		dataProvider:InsertTable(friends)
 		return
 	end
+	local lastOnlineBattleNet, lastOnlineCharacter = GetLastOnlineIndexes()
 	local friendsByPriority = { {}, {}, {} }
 	for _, friendData in ipairs(friends) do
-		table.insert(friendsByPriority[GetInvitePriority(friendData)], friendData)
+		table.insert(friendsByPriority[GetInvitePriority(friendData, lastOnlineBattleNet, lastOnlineCharacter)], friendData)
 	end
 	for _, priorityGroup in ipairs(friendsByPriority) do
 		dataProvider:InsertTable(priorityGroup)
 	end
 end
 
-local function UpdateDisplayedFriends()
+local function DisplayFriends(scrollPosition)
 	local isSearching = searchWords ~= nil
 	local smartSorting = addon.IsEnabled() and addon.settings.smartSorting
-	if not FriendsListFrame:IsShown() or not (isSearching or smartSorting) then
-		noResultsText:Hide()
-		return
-	end
 	local scrollBox = FriendsListFrame.ScrollBox
-	local allEntries = scrollBox:GetDataProvider()
-	if not allEntries then
+	if not (isSearching or smartSorting) then
+		noResultsText:Hide()
+		if scrollBox:GetDataProvider() ~= allEntries then
+			scrollBox:SetDataProvider(allEntries, scrollPosition)
+		end
 		return
 	end
 	local displayedEntries = CreateDataProvider()
@@ -131,11 +149,28 @@ local function UpdateDisplayedFriends()
 		end
 	end
 	InsertFriends(displayedEntries, friendGroup, smartSorting)
-	scrollBox:SetDataProvider(displayedEntries, ScrollBoxConstants.RetainScrollPosition)
+	scrollBox:SetDataProvider(displayedEntries, scrollPosition)
 	noResultsText:SetShown(isSearching and displayedEntries:IsEmpty())
 end
 
-local function RefreshFriendsList()
+local function ForgetFriends()
+	allEntries = nil
+	wipe(searchableTextsByEntry)
+end
+
+local function FriendsList_OnUpdated()
+	ForgetFriends()
+	if not FriendsListFrame:IsShown() then
+		noResultsText:Hide()
+		return
+	end
+	allEntries = FriendsListFrame.ScrollBox:GetDataProvider()
+	if allEntries then
+		DisplayFriends(ScrollBoxConstants.RetainScrollPosition)
+	end
+end
+
+function addon.RefreshFriendsList()
 	if FriendsListFrame:IsShown() then
 		FriendsList_Update(true)
 	end
@@ -152,7 +187,11 @@ local function SetSearchText(text)
 			table.insert(searchWords, word)
 		end
 	end
-	RefreshFriendsList()
+	if allEntries and FriendsListFrame:IsShown() then
+		DisplayFriends(ScrollBoxConstants.DiscardScrollPosition)
+	else
+		addon.RefreshFriendsList()
+	end
 end
 
 local function SearchBox_OnTextChanged(editBox)
@@ -248,15 +287,16 @@ end
 
 function addon.SetUpSearch()
 	CreateSearchBar()
-	hooksecurefunc("FriendsList_Update", UpdateDisplayedFriends)
+	hooksecurefunc("FriendsList_Update", FriendsList_OnUpdated)
 
 	FriendsFrame:HookScript("OnHide", function()
 		ClearSearch()
 		searchBox:ClearFocus()
+		ForgetFriends()
 	end)
 
 	addon.OnOptionChanged("enabled", UpdateSearchBar)
 	addon.OnOptionChanged("search", UpdateSearchBar)
-	addon.OnOptionChanged("smartSorting", RefreshFriendsList)
+	addon.OnOptionChanged("smartSorting", addon.RefreshFriendsList)
 	UpdateSearchBar()
 end

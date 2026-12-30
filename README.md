@@ -7,7 +7,7 @@ Brings back the Classic Era friends list in WoW Forever, instead of the new soci
 - Faction and class colors
 - Smart sorting: friends you can invite first
 - Adjustable window size and height
-- Friends / Who / Guild / Raid tabs
+- Friends / Who / Guild / Raid tabs, with the classic Who list and raid groups in the same window
 - Minimap button
 
 Type `/cfriends` for the settings.

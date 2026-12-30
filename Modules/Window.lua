@@ -1,6 +1,7 @@
 local _, addon = ...
 
 local FRIENDS_KEY_BINDINGS = { "TOGGLESOCIAL", "TOGGLEFRIENDSTAB" }
+local TAB_KEY_BINDINGS = { who = "TOGGLEWHOTAB", raid = "TOGGLERAIDTAB" }
 
 local bindingButton, escapeFrame
 local bindingsNeedUpdate = false
@@ -96,6 +97,13 @@ local function ApplyKeyBindings()
 			SetOverrideBindingClick(bindingButton, false, key, bindingButton:GetName())
 		end
 	end
+	if addon.AreBottomTabsActive() then
+		for tabName, bindingName in pairs(TAB_KEY_BINDINGS) do
+			for _, key in ipairs({ GetBindingKey(bindingName) }) do
+				SetOverrideBindingClick(bindingButton, false, key, bindingButton:GetName(), tabName)
+			end
+		end
+	end
 end
 
 local function CreateBindingButton()
@@ -104,7 +112,13 @@ local function CreateBindingButton()
 	bindingButton:SetPoint("TOPLEFT", UIParent, "TOPLEFT", -100, 100)
 	bindingButton:EnableMouse(false)
 	bindingButton:RegisterForClicks("AnyUp")
-	bindingButton:SetScript("OnClick", addon.ToggleFriendsList)
+	bindingButton:SetScript("OnClick", function(_, mouseButton)
+		if TAB_KEY_BINDINGS[mouseButton] then
+			addon.ToggleTab(mouseButton)
+		else
+			addon.ToggleFriendsList()
+		end
+	end)
 end
 
 -- Chat button, /friends and /ignore ---------------------------------------------------------
@@ -171,7 +185,7 @@ local function SocialTab_OnSelected(_, tabType)
 	end
 	RunNextFrame(function()
 		HideNewSocialWindow()
-		addon.ShowClassicWindow()
+		addon.ShowTab("friends")
 		if opensRecentAllies then
 			FriendsTabHeader:SelectTab(FriendsTabHeader.recentAlliesTabID)
 		end
@@ -250,9 +264,10 @@ function addon.SetUpWindow()
 
 	local eventFrame = CreateFrame("Frame")
 	eventFrame:RegisterEvent("UPDATE_BINDINGS")
+	eventFrame:RegisterEvent("SOCIAL_UI_SYSTEM_STATUS_UPDATED")
 	eventFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
 	eventFrame:SetScript("OnEvent", function(_, event)
-		if event == "UPDATE_BINDINGS" or bindingsNeedUpdate then
+		if event ~= "PLAYER_REGEN_ENABLED" or bindingsNeedUpdate then
 			ApplyKeyBindings()
 		end
 	end)
@@ -262,6 +277,7 @@ function addon.SetUpWindow()
 		HideNewSocialWindow()
 		ApplyKeyBindings()
 	end)
+	addon.OnOptionChanged("bottomTabs", ApplyKeyBindings)
 	addon.OnOptionChanged("windowScale", ApplyWindowScale)
 	addon.OnOptionChanged("windowHeight", ApplyWindowHeight)
 end

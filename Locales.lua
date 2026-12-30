@@ -63,7 +63,7 @@ L.CHATBUTTON_PANEL = "Chat friends button"
 L.CHATBUTTON_TOOLTIP = "The friends button next to the chat box opens the classic window.\n\nQuick-join notifications on that button always open Forever's Quick Join list."
 
 L.BOTTOMTABS_PANEL = "Classic bottom tabs"
-L.BOTTOMTABS_TOOLTIP = "Classic Era's tabs under the window. Who, Guild and Raid open their own windows."
+L.BOTTOMTABS_TOOLTIP = "Classic Era's tabs under the window. Friends, Who and Raid share this window, Guild opens its own."
 L.WINDOWSCALE_PANEL = "Window size"
 L.WINDOWSCALE_TOOLTIP = "Make the friends window bigger or smaller. 100% is the normal size."
 L.WINDOWHEIGHT_PANEL = "Window height"
@@ -81,8 +81,6 @@ L.LEVELS_PANEL = "Level"
 L.LEVELS_TOOLTIP = "Show the character's level under each online friend's name, after their zone.\n\nFriends in another WoW version also show which one, e.g. \"Lvl 80 · Retail\"."
 L.SMARTSORT_PANEL = "Smart sorting"
 L.SMARTSORT_TOOLTIP = "Online friends are sorted by who you can invite:\n\n1. Same WoW version, faction and ruleset\n2. Same WoW version, other faction or ruleset\n3. Other WoW versions and other games\n\nOffline friends stay at the bottom."
-L.SMARTSORT_TIP = "New: Smart sorting puts the friends you can invite at the top. Try it in the settings!"
-L.NEW_BADGE = "NEW"
 
 L.SEARCH_PANEL = "Search box"
 L.SEARCH_TOOLTIP = "A search box above the list. Searches BattleTag, character name, class, race, zone and realm."
@@ -103,9 +101,6 @@ local locale = GetLocale()
 
 -- French ------------------------------------------------------------------------------------
 if locale == "frFR" then
-	L.ADDON_TITLE = "Classic Friends"
-	L.VERSION = "Version %s"
-
 	L.CHAT_PREFIX = "Classic Friends :"
 	L.NO_FRIENDS_FRAME = "la fenêtre d'amis est introuvable, l'addon est désactivé."
 	L.CONFLICT_WARNING = "ClassicUI Forever est aussi activé et modifie la même fenêtre d'amis. Désactivez l'un des deux pour éviter les conflits."
@@ -135,14 +130,6 @@ if locale == "frFR" then
 	L.NOT_IN_GUILD = "Vous n'êtes pas dans une guilde."
 
 	L.LEVEL_SHORT = "Niv. %d"
-	L.VERSION_RETAIL = "Retail"
-	L.VERSION_CLASSIC = "Classic"
-	L.VERSION_PLUNDERSTORM = "Plunderstorm"
-	L.VERSION_TBC = "TBC Classic"
-	L.VERSION_WRATH = "Wrath Classic"
-	L.VERSION_CATA = "Cata Classic"
-	L.VERSION_MISTS = "Mists Classic"
-	L.VERSION_FOREVER = "Forever"
 	L.VERSION_OTHER = "Autre version"
 	L.OTHER_RULESET_INVITE = "Royaume %s : vous ne pouvez pas grouper avec cet ami."
 
@@ -157,7 +144,7 @@ if locale == "frFR" then
 	L.CHATBUTTON_TOOLTIP = "Le bouton d'amis à côté du chat ouvre la fenêtre classique.\n\nLes notifications de groupe rapide sur ce bouton ouvrent toujours la liste de Forever."
 
 	L.BOTTOMTABS_PANEL = "Onglets classiques en bas"
-	L.BOTTOMTABS_TOOLTIP = "Les onglets de Classic Era sous la fenêtre. Qui, Guilde et Raid ouvrent leur propre fenêtre."
+	L.BOTTOMTABS_TOOLTIP = "Les onglets de Classic Era sous la fenêtre. Amis, Qui et Raid partagent cette fenêtre, Guilde ouvre la sienne."
 	L.WINDOWSCALE_PANEL = "Taille de la fenêtre"
 	L.WINDOWSCALE_TOOLTIP = "Agrandit ou réduit la fenêtre d'amis. 100 % est la taille normale."
 	L.WINDOWHEIGHT_PANEL = "Hauteur de la fenêtre"
@@ -175,8 +162,6 @@ if locale == "frFR" then
 	L.LEVELS_TOOLTIP = "Affiche le niveau du personnage sous le nom de vos amis en ligne, après leur zone.\n\nLes amis sur une autre version de WoW indiquent laquelle, par ex. \"Niv. 80 · Retail\"."
 	L.SMARTSORT_PANEL = "Tri intelligent"
 	L.SMARTSORT_TOOLTIP = "Les amis en ligne sont triés selon ceux que vous pouvez inviter :\n\n1. Même version de WoW, faction et type de royaume\n2. Même version de WoW, autre faction ou type de royaume\n3. Autres versions de WoW et autres jeux\n\nLes amis hors ligne restent en bas."
-	L.SMARTSORT_TIP = "Nouveau : le tri intelligent place en haut les amis que vous pouvez inviter. Essayez-le dans les options !"
-	L.NEW_BADGE = "NOUVEAU"
 
 	L.SEARCH_PANEL = "Champ de recherche"
 	L.SEARCH_TOOLTIP = "Un champ de recherche au-dessus de la liste. Cherche dans le BattleTag, le nom du personnage, la classe, la race, la zone et le royaume."
@@ -237,7 +222,7 @@ if locale == "deDE" then
 	L.CHATBUTTON_TOOLTIP = "Der Freunde-Knopf neben dem Chatfenster öffnet das klassische Fenster.\n\nSchnellbeitritt-Hinweise auf diesem Knopf öffnen weiterhin Forevers Liste."
 
 	L.BOTTOMTABS_PANEL = "Klassische Reiter unten"
-	L.BOTTOMTABS_TOOLTIP = "Die Reiter aus Classic Era unter dem Fenster. Wer, Gilde und Schlachtzug öffnen ihr eigenes Fenster."
+	L.BOTTOMTABS_TOOLTIP = "Die Reiter aus Classic Era unter dem Fenster. Freunde, Wer und Schlachtzug teilen sich dieses Fenster, Gilde öffnet ihr eigenes."
 	L.WINDOWSCALE_PANEL = "Fenstergröße"
 	L.WINDOWSCALE_TOOLTIP = "Macht das Freundesfenster größer oder kleiner. 100 % ist die normale Größe."
 	L.WINDOWHEIGHT_PANEL = "Fensterhöhe"
@@ -255,8 +240,6 @@ if locale == "deDE" then
 	L.LEVELS_TOOLTIP = "Zeigt die Stufe des Charakters unter dem Namen deiner Freunde, nach ihrer Zone.\n\nFreunde in einer anderen WoW-Version zeigen auch welche, z. B. \"Stufe 80 · Retail\"."
 	L.SMARTSORT_PANEL = "Intelligente Sortierung"
 	L.SMARTSORT_TOOLTIP = "Online-Freunde werden danach sortiert, wen du einladen kannst:\n\n1. Gleiche WoW-Version, Fraktion und Realmtyp\n2. Gleiche WoW-Version, andere Fraktion oder anderer Realmtyp\n3. Andere WoW-Versionen und andere Spiele\n\nOffline-Freunde bleiben unten."
-	L.SMARTSORT_TIP = "Neu: Die intelligente Sortierung zeigt Freunde, die du einladen kannst, ganz oben. Probier sie in den Einstellungen aus!"
-	L.NEW_BADGE = "NEU"
 
 	L.SEARCH_PANEL = "Suchfeld"
 	L.SEARCH_TOOLTIP = "Ein Suchfeld über der Liste. Durchsucht BattleTag, Charaktername, Klasse, Volk, Zone und Realm."
@@ -306,7 +289,6 @@ if locale == "esES" or locale == "esMX" then
 	L.VERSION_OTHER = "Otra versión"
 	L.OTHER_RULESET_INVITE = "Reino %s: no puedes agruparte con este amigo."
 
-	L.SECTION_GENERAL = "General"
 	L.SECTION_WINDOW = "Ventana"
 	L.SECTION_LIST = "Lista de amigos"
 
@@ -317,7 +299,7 @@ if locale == "esES" or locale == "esMX" then
 	L.CHATBUTTON_TOOLTIP = "El botón de amigos junto al chat abre la ventana clásica.\n\nLos avisos de unión rápida en ese botón siguen abriendo la lista de Forever."
 
 	L.BOTTOMTABS_PANEL = "Pestañas clásicas abajo"
-	L.BOTTOMTABS_TOOLTIP = "Las pestañas de Classic Era bajo la ventana. Quién, Hermandad y Banda abren su propia ventana."
+	L.BOTTOMTABS_TOOLTIP = "Las pestañas de Classic Era bajo la ventana. Amigos, Quién y Banda comparten esta ventana, Hermandad abre la suya."
 	L.WINDOWSCALE_PANEL = "Tamaño de la ventana"
 	L.WINDOWSCALE_TOOLTIP = "Agranda o reduce la ventana de amigos. 100 % es el tamaño normal."
 	L.WINDOWHEIGHT_PANEL = "Altura de la ventana"
@@ -335,8 +317,6 @@ if locale == "esES" or locale == "esMX" then
 	L.LEVELS_TOOLTIP = "Muestra el nivel del personaje bajo el nombre de tus amigos en línea, después de su zona.\n\nLos amigos en otra versión de WoW indican cuál, p. ej. \"Nv. 80 · Retail\"."
 	L.SMARTSORT_PANEL = "Orden inteligente"
 	L.SMARTSORT_TOOLTIP = "Los amigos conectados se ordenan según a quién puedes invitar:\n\n1. Misma versión de WoW, facción y tipo de reino\n2. Misma versión de WoW, otra facción u otro tipo de reino\n3. Otras versiones de WoW y otros juegos\n\nLos amigos desconectados quedan abajo."
-	L.SMARTSORT_TIP = "Nuevo: el orden inteligente pone arriba a los amigos que puedes invitar. ¡Pruébalo en las opciones!"
-	L.NEW_BADGE = "NUEVO"
 
 	L.SEARCH_PANEL = "Campo de búsqueda"
 	L.SEARCH_TOOLTIP = "Un campo de búsqueda sobre la lista. Busca en BattleTag, nombre del personaje, clase, raza, zona y reino."
@@ -397,7 +377,7 @@ if locale == "itIT" then
 	L.CHATBUTTON_TOOLTIP = "Il pulsante amici accanto alla chat apre la finestra classica.\n\nGli avvisi di partecipazione rapida su quel pulsante aprono sempre la lista di Forever."
 
 	L.BOTTOMTABS_PANEL = "Schede classiche in basso"
-	L.BOTTOMTABS_TOOLTIP = "Le schede di Classic Era sotto la finestra. Chi, Gilda e Incursione aprono la propria finestra."
+	L.BOTTOMTABS_TOOLTIP = "Le schede di Classic Era sotto la finestra. Amici, Chi e Incursione condividono questa finestra, Gilda apre la propria."
 	L.WINDOWSCALE_PANEL = "Dimensione finestra"
 	L.WINDOWSCALE_TOOLTIP = "Ingrandisce o riduce la finestra degli amici. 100% è la dimensione normale."
 	L.WINDOWHEIGHT_PANEL = "Altezza finestra"
@@ -415,8 +395,6 @@ if locale == "itIT" then
 	L.LEVELS_TOOLTIP = "Mostra il livello del personaggio sotto il nome dei tuoi amici online, dopo la zona.\n\nGli amici su un'altra versione di WoW indicano quale, ad es. \"Liv. 80 · Retail\"."
 	L.SMARTSORT_PANEL = "Ordinamento intelligente"
 	L.SMARTSORT_TOOLTIP = "Gli amici online sono ordinati in base a chi puoi invitare:\n\n1. Stessa versione di WoW, fazione e tipo di reame\n2. Stessa versione di WoW, altra fazione o tipo di reame\n3. Altre versioni di WoW e altri giochi\n\nGli amici offline restano in fondo."
-	L.SMARTSORT_TIP = "Novità: l'ordinamento intelligente mette in alto gli amici che puoi invitare. Provalo nelle impostazioni!"
-	L.NEW_BADGE = "NUOVO"
 
 	L.SEARCH_PANEL = "Campo di ricerca"
 	L.SEARCH_TOOLTIP = "Un campo di ricerca sopra la lista. Cerca in BattleTag, nome del personaggio, classe, razza, zona e reame."
@@ -477,7 +455,7 @@ if locale == "ptBR" then
 	L.CHATBUTTON_TOOLTIP = "O botão de amigos ao lado do chat abre a janela clássica.\n\nOs avisos de entrada rápida nesse botão continuam abrindo a lista do Forever."
 
 	L.BOTTOMTABS_PANEL = "Abas clássicas embaixo"
-	L.BOTTOMTABS_TOOLTIP = "As abas do Classic Era embaixo da janela. Quem, Guilda e Raide abrem a própria janela."
+	L.BOTTOMTABS_TOOLTIP = "As abas do Classic Era embaixo da janela. Amigos, Quem e Raide compartilham esta janela, Guilda abre a própria."
 	L.WINDOWSCALE_PANEL = "Tamanho da janela"
 	L.WINDOWSCALE_TOOLTIP = "Aumenta ou diminui a janela de amigos. 100% é o tamanho normal."
 	L.WINDOWHEIGHT_PANEL = "Altura da janela"
@@ -495,8 +473,6 @@ if locale == "ptBR" then
 	L.LEVELS_TOOLTIP = "Mostra o nível do personagem abaixo do nome dos seus amigos online, depois da zona.\n\nAmigos em outra versão do WoW mostram qual, ex.: \"Nv. 80 · Retail\"."
 	L.SMARTSORT_PANEL = "Ordenação inteligente"
 	L.SMARTSORT_TOOLTIP = "Os amigos online são ordenados por quem você pode convidar:\n\n1. Mesma versão do WoW, facção e tipo de reino\n2. Mesma versão do WoW, outra facção ou tipo de reino\n3. Outras versões do WoW e outros jogos\n\nAmigos offline ficam no fim."
-	L.SMARTSORT_TIP = "Novo: a ordenação inteligente coloca no topo os amigos que você pode convidar. Experimente nas opções!"
-	L.NEW_BADGE = "NOVO"
 
 	L.SEARCH_PANEL = "Campo de busca"
 	L.SEARCH_TOOLTIP = "Um campo de busca acima da lista. Busca em BattleTag, nome do personagem, classe, raça, zona e reino."
@@ -557,7 +533,7 @@ if locale == "ruRU" then
 	L.CHATBUTTON_TOOLTIP = "Кнопка друзей рядом с чатом открывает классическое окно.\n\nУведомления о быстром присоединении на этой кнопке по-прежнему открывают список Forever."
 
 	L.BOTTOMTABS_PANEL = "Классические нижние вкладки"
-	L.BOTTOMTABS_TOOLTIP = "Вкладки Classic Era под окном. Кто, Гильдия и Рейд открывают собственные окна."
+	L.BOTTOMTABS_TOOLTIP = "Вкладки Classic Era под окном. Друзья, Кто и Рейд открываются в этом окне, Гильдия — в собственном."
 	L.WINDOWSCALE_PANEL = "Размер окна"
 	L.WINDOWSCALE_TOOLTIP = "Увеличивает или уменьшает окно друзей. 100% — обычный размер."
 	L.WINDOWHEIGHT_PANEL = "Высота окна"
@@ -575,8 +551,6 @@ if locale == "ruRU" then
 	L.LEVELS_TOOLTIP = "Показывает уровень персонажа под именем друзей в сети, после их зоны.\n\nДрузья в другой версии WoW показывают, в какой, например \"Ур. 80 · Retail\"."
 	L.SMARTSORT_PANEL = "Умная сортировка"
 	L.SMARTSORT_TOOLTIP = "Друзья в сети сортируются по тому, кого можно пригласить:\n\n1. Та же версия WoW, фракция и тип мира\n2. Та же версия WoW, другая фракция или тип мира\n3. Другие версии WoW и другие игры\n\nДрузья не в сети остаются внизу."
-	L.SMARTSORT_TIP = "Новое: умная сортировка показывает сверху друзей, которых можно пригласить. Попробуйте в настройках!"
-	L.NEW_BADGE = "НОВОЕ"
 
 	L.SEARCH_PANEL = "Поле поиска"
 	L.SEARCH_TOOLTIP = "Поле поиска над списком. Ищет по BattleTag, имени персонажа, классу, расе, зоне и игровому миру."
@@ -637,7 +611,7 @@ if locale == "koKR" then
 	L.CHATBUTTON_TOOLTIP = "채팅창 옆의 친구 버튼이 클래식 창을 엽니다.\n\n이 버튼의 빠른 참여 알림은 계속 Forever 목록을 엽니다."
 
 	L.BOTTOMTABS_PANEL = "클래식 하단 탭"
-	L.BOTTOMTABS_TOOLTIP = "창 아래의 Classic Era 탭입니다. 누구, 길드, 공격대는 각자의 창을 엽니다."
+	L.BOTTOMTABS_TOOLTIP = "창 아래의 Classic Era 탭입니다. 친구, 누구, 공격대는 이 창에 표시되고, 길드는 별도의 창을 엽니다."
 	L.WINDOWSCALE_PANEL = "창 크기"
 	L.WINDOWSCALE_TOOLTIP = "친구 창을 크게 또는 작게 만듭니다. 100%가 기본 크기입니다."
 	L.WINDOWHEIGHT_PANEL = "창 높이"
@@ -655,8 +629,6 @@ if locale == "koKR" then
 	L.LEVELS_TOOLTIP = "접속 중인 친구의 이름 아래, 지역 뒤에 캐릭터 레벨을 표시합니다.\n\n다른 WoW 버전의 친구는 버전도 표시합니다. 예: \"80레벨 · Retail\"."
 	L.SMARTSORT_PANEL = "스마트 정렬"
 	L.SMARTSORT_TOOLTIP = "접속 중인 친구를 초대 가능 여부에 따라 정렬합니다:\n\n1. 같은 WoW 버전, 진영, 서버 유형\n2. 같은 WoW 버전, 다른 진영 또는 서버 유형\n3. 다른 WoW 버전 및 다른 게임\n\n오프라인 친구는 맨 아래에 남습니다."
-	L.SMARTSORT_TIP = "신규: 스마트 정렬로 초대 가능한 친구를 맨 위에 표시합니다. 설정에서 사용해 보세요!"
-	L.NEW_BADGE = "신규"
 
 	L.SEARCH_PANEL = "검색창"
 	L.SEARCH_TOOLTIP = "목록 위의 검색창입니다. 배틀태그, 캐릭터 이름, 직업, 종족, 지역, 서버를 검색합니다."
@@ -717,7 +689,7 @@ if locale == "zhCN" then
 	L.CHATBUTTON_TOOLTIP = "聊天框旁的好友按钮会打开经典窗口。\n\n该按钮上的快速加入提示仍会打开 Forever 的列表。"
 
 	L.BOTTOMTABS_PANEL = "经典底部标签"
-	L.BOTTOMTABS_TOOLTIP = "窗口下方的经典时代标签。查询、公会和团队会打开各自的窗口。"
+	L.BOTTOMTABS_TOOLTIP = "窗口下方的经典时代标签。好友、查询和团队共用此窗口，公会会打开自己的窗口。"
 	L.WINDOWSCALE_PANEL = "窗口大小"
 	L.WINDOWSCALE_TOOLTIP = "放大或缩小好友窗口。100% 为默认大小。"
 	L.WINDOWHEIGHT_PANEL = "窗口高度"
@@ -735,8 +707,6 @@ if locale == "zhCN" then
 	L.LEVELS_TOOLTIP = "好友在线时，在其名字下方、区域之后显示角色等级。\n\n其他 WoW 版本的好友会显示所在版本，例如“80级 · Retail”。"
 	L.SMARTSORT_PANEL = "智能排序"
 	L.SMARTSORT_TOOLTIP = "在线好友按可否邀请排序：\n\n1. 同一 WoW 版本、阵营和服务器类型\n2. 同一 WoW 版本，但阵营或服务器类型不同\n3. 其他 WoW 版本和其他游戏\n\n离线好友保持在最下方。"
-	L.SMARTSORT_TIP = "新功能：智能排序会把可邀请的好友排在最前。去设置里试试吧！"
-	L.NEW_BADGE = "新"
 
 	L.SEARCH_PANEL = "搜索框"
 	L.SEARCH_TOOLTIP = "列表上方的搜索框。可搜索战网昵称、角色名、职业、种族、区域和服务器。"
@@ -797,7 +767,7 @@ if locale == "zhTW" then
 	L.CHATBUTTON_TOOLTIP = "聊天框旁的好友按鈕會開啟經典視窗。\n\n該按鈕上的快速加入提示仍會開啟 Forever 的名單。"
 
 	L.BOTTOMTABS_PANEL = "經典底部標籤"
-	L.BOTTOMTABS_TOOLTIP = "視窗下方的經典時代標籤。搜尋、公會與團隊會開啟各自的視窗。"
+	L.BOTTOMTABS_TOOLTIP = "視窗下方的經典時代標籤。好友、搜尋與團隊共用此視窗，公會會開啟自己的視窗。"
 	L.WINDOWSCALE_PANEL = "視窗大小"
 	L.WINDOWSCALE_TOOLTIP = "放大或縮小好友視窗。100% 為預設大小。"
 	L.WINDOWHEIGHT_PANEL = "視窗高度"
@@ -815,8 +785,6 @@ if locale == "zhTW" then
 	L.LEVELS_TOOLTIP = "好友上線時，在其名稱下方、區域之後顯示角色等級。\n\n其他 WoW 版本的好友會顯示所在版本，例如「80級 · Retail」。"
 	L.SMARTSORT_PANEL = "智慧排序"
 	L.SMARTSORT_TOOLTIP = "上線好友依可否邀請排序：\n\n1. 同一 WoW 版本、陣營和伺服器類型\n2. 同一 WoW 版本，但陣營或伺服器類型不同\n3. 其他 WoW 版本和其他遊戲\n\n離線好友保持在最下方。"
-	L.SMARTSORT_TIP = "新功能：智慧排序會把可邀請的好友排在最前。到設定裡試試吧！"
-	L.NEW_BADGE = "新"
 
 	L.SEARCH_PANEL = "搜尋框"
 	L.SEARCH_TOOLTIP = "名單上方的搜尋框。可搜尋 BattleTag、角色名稱、職業、種族、區域與伺服器。"

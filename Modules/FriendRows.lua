@@ -273,12 +273,6 @@ local function StyleFriendRow(_, row, friendData)
 	end
 end
 
-local function RefreshFriendRows()
-	if FriendsListFrame:IsShown() then
-		FriendsList_Update(true)
-	end
-end
-
 local function GetFriendZone(row)
 	if row.buttonType == FRIENDS_BUTTON_TYPE_BNET then
 		local accountInfo = C_BattleNet.GetFriendAccountInfo(row.id)
@@ -313,9 +307,9 @@ function addon.SetUpFriendRows()
 		friendWasClicked = false
 	end)
 
-	addon.OnOptionChanged("factionColors", RefreshFriendRows)
-	addon.OnOptionChanged("classColors", RefreshFriendRows)
-	addon.OnOptionChanged("levels", RefreshFriendRows)
+	addon.OnOptionChanged("factionColors", addon.RefreshFriendsList)
+	addon.OnOptionChanged("classColors", addon.RefreshFriendsList)
+	addon.OnOptionChanged("levels", addon.RefreshFriendsList)
 
 	local eventFrame = CreateFrame("Frame")
 	eventFrame:RegisterEvent("ZONE_CHANGED_NEW_AREA")

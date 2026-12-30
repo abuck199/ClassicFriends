@@ -94,16 +94,13 @@ local function SkinWindowFrame(window)
 	return borderFrame
 end
 
-local function SkinCloseButton(closeButton, frameLevel)
+function addon.SkinCloseButton(closeButton)
 	local artPath = "Interface\\Buttons\\UI-Panel-MinimizeButton-"
 	closeButton:SetNormalTexture(artPath .. "Up")
 	closeButton:SetPushedTexture(artPath .. "Down")
 	closeButton:SetDisabledTexture(artPath .. "Disabled")
 	closeButton:SetHighlightTexture(artPath .. "Highlight", "ADD")
 	closeButton:SetSize(32, 32)
-	closeButton:ClearAllPoints()
-	closeButton:SetPoint("TOPRIGHT", 4, 5)
-	closeButton:SetFrameLevel(frameLevel)
 end
 
 -- Tabs --------------------------------------------------------------------------------------
@@ -251,6 +248,28 @@ local function SkinStatusButton()
 	UpdateStatusArrow(statusButton)
 end
 
+-- Buttons -----------------------------------------------------------------------------------
+
+function addon.CreatePanelButton(parent, text, width, onClick)
+	local button = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
+	button:SetSize(width, 22)
+	button:SetNormalFontObject(GameFontNormalSmall)
+	button:SetHighlightFontObject(GameFontHighlightSmall)
+	button:SetDisabledFontObject(GameFontDisableSmall)
+	button:SetText(text)
+	button:SetScript("OnClick", onClick)
+	return button
+end
+
+function addon.CreateRowText(row, font, offsetX, width, justify)
+	local text = row:CreateFontString(nil, "ARTWORK", font)
+	text:SetPoint("LEFT", offsetX, 0)
+	text:SetSize(width, 14)
+	text:SetJustifyH(justify)
+	text:SetWordWrap(false)
+	return text
+end
+
 -- Scroll bars -------------------------------------------------------------------------------
 
 local SCROLL_BAR_ART = "Interface\\Buttons\\UI-ScrollBar-"
@@ -275,7 +294,7 @@ local function SkinScrollArrow(arrowButton, artName)
 	hoverGlow:SetAllPoints(arrowTexture)
 end
 
-local function SkinScrollBar(scrollBar)
+function addon.SkinScrollBar(scrollBar)
 	SkinScrollArrow(scrollBar.Back, "ScrollUpButton")
 	SkinScrollArrow(scrollBar.Forward, "ScrollDownButton")
 
@@ -307,11 +326,15 @@ end
 
 function addon.SkinFriendsFrame()
 	local borderFrame = SkinWindowFrame(FriendsFrame)
-	SkinCloseButton(FriendsFrame.CloseButton, borderFrame:GetFrameLevel() + 5)
+	local closeButton = FriendsFrame.CloseButton
+	addon.SkinCloseButton(closeButton)
+	closeButton:ClearAllPoints()
+	closeButton:SetPoint("TOPRIGHT", 4, 5)
+	closeButton:SetFrameLevel(borderFrame:GetFrameLevel() + 5)
 	SkinTopTabs()
 	PlaceBattlenetBar()
 	SkinStatusButton()
-	SkinScrollBar(FriendsListFrame.ScrollBar)
-	SkinScrollBar(FriendsFrame.IgnoreListWindow.ScrollBar)
-	SkinScrollBar(RecentAlliesFrame.List.ScrollBar)
+	addon.SkinScrollBar(FriendsListFrame.ScrollBar)
+	addon.SkinScrollBar(FriendsFrame.IgnoreListWindow.ScrollBar)
+	addon.SkinScrollBar(RecentAlliesFrame.List.ScrollBar)
 end

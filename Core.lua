@@ -31,18 +31,17 @@ end
 
 -- Settings ----------------------------------------------------------------------------------
 
-local function DefineOption(key, textKey, requiredOption, isNew)
+local function DefineOption(key, textKey, requiredOption)
 	return {
 		key = key,
 		requires = requiredOption,
-		isNew = isNew,
 		label = L[textKey .. "_PANEL"],
 		tooltip = L[textKey .. "_TOOLTIP"],
 	}
 end
 
-local function DefineSlider(key, textKey, requiredOption, minimum, maximum, step, isNew)
-	local option = DefineOption(key, textKey, requiredOption, isNew)
+local function DefineSlider(key, textKey, requiredOption, minimum, maximum, step)
+	local option = DefineOption(key, textKey, requiredOption)
 	option.minimum, option.maximum, option.step = minimum, maximum, step
 	return option
 end
@@ -56,10 +55,10 @@ addon.options = {
 
 	{ header = L.SECTION_WINDOW },
 	DefineSlider("windowScale", "WINDOWSCALE", "enabled", 0.75, 1.5, 0.01),
-	DefineSlider("windowHeight", "WINDOWHEIGHT", "enabled", 1, 1.8, 0.01, true),
+	DefineSlider("windowHeight", "WINDOWHEIGHT", "enabled", 1, 1.8, 0.01),
 
 	{ header = L.SECTION_LIST },
-	DefineOption("smartSorting", "SMARTSORT", "enabled", true),
+	DefineOption("smartSorting", "SMARTSORT", "enabled"),
 	DefineOption("search", "SEARCH", "enabled"),
 	DefineOption("factionColors", "FACTIONCOLORS", "enabled"),
 	DefineOption("classColors", "CLASSCOLORS", "enabled"),
@@ -139,6 +138,7 @@ local function Initialize()
 	addon.SkinFriendsFrame()
 	addon.CreateBottomTabs()
 	addon.CreateSettingsButton()
+	addon.SetUpWhoTab()
 	addon.CreateMinimapButton()
 	isInitialized = true
 
@@ -148,7 +148,6 @@ local function Initialize()
 
 	if not addon.settings.firstRunShown then
 		addon.settings.firstRunShown = true
-		addon.MarkNewOptionsSeen()
 		addon.Print(L.FIRST_RUN_HINT)
 	end
 end

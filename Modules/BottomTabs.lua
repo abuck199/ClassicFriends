@@ -1,46 +1,114 @@
 local _, addon = ...
 local L = addon.L
 
-local FRIENDS_TAB, GUILD_TAB, RAID_TAB = 1, 3, 4
+local FRIENDS_TAB, WHO_TAB, GUILD_TAB, RAID_TAB = 1, 2, 3, 4
+local TAB_INDEXES = { friends = FRIENDS_TAB, who = WHO_TAB, raid = RAID_TAB }
 
 local tabContainer
-
-local function OpenWhoList()
-	if not LFGVanilla_ToggleFrame then
-		C_AddOns.LoadAddOn("Blizzard_GroupFinder_VanillaStyle")
-	end
-	if LFGVanilla_ToggleFrame then
-		LFGVanilla_ToggleFrame(LFG_TAB_WHO)
-	else
-		ShowWhoPanel()
-	end
-end
+local selectedTab = FRIENDS_TAB
 
 local TAB_DEFINITIONS = {
 	{ label = FRIENDS, keyBinding = "TOGGLEFRIENDSTAB" },
-	{ label = WHO, keyBinding = "TOGGLEWHOTAB", openWindow = OpenWhoList },
-	{ label = GUILD, keyBinding = "TOGGLEGUILDTAB", openWindow = function() ToggleGuildFrame() end },
-	{ label = RAID, keyBinding = "TOGGLERAIDTAB", openWindow = function() ToggleRaidFrame() end },
+	{ label = WHO, keyBinding = "TOGGLEWHOTAB", view = addon.whoTab },
+	{ label = GUILD, keyBinding = "TOGGLEGUILDTAB" },
+	{ label = RAID, keyBinding = "TOGGLERAIDTAB", view = addon.raidTab },
 }
 
-local function IsRaidAvailable()
-	return UnitFactionGroup("player") ~= "Neutral"
-		and not C_GameRules.IsGameRuleActive(Enum.GameRule.DisableRaidGroups)
+local function IsTabAvailable(tabIndex)
+	if tabIndex == WHO_TAB then
+		return not C_GameRules.IsGameRuleActive(Enum.GameRule.IngameWhoListDisabled)
+	elseif tabIndex == GUILD_TAB then
+		return IsInGuild()
+	elseif tabIndex == RAID_TAB then
+		return UnitFactionGroup("player") ~= "Neutral"
+			and not C_GameRules.IsGameRuleActive(Enum.GameRule.DisableRaidGroups)
+	end
+	return true
+end
+
+function addon.AreBottomTabsActive()
+	return addon.IsEnabled() and addon.settings.bottomTabs and C_SocialUI.IsSystemEnabled()
+end
+
+-- Tab views ---------------------------------------------------------------------------------
+
+local function ApplySelectedView()
+	local selectedView = TAB_DEFINITIONS[selectedTab].view
+	for _, tabDefinition in ipairs(TAB_DEFINITIONS) do
+		local view = tabDefinition.view
+		if view and view.frame and view ~= selectedView then
+			view.frame:Hide()
+		end
+	end
+	addon.SetSettingsButtonShown(selectedView == nil)
+	if not selectedView then
+		return
+	end
+	FriendsTabHeader:Hide()
+	FriendsListFrame:Hide()
+	RecentAlliesFrame:Hide()
+	FriendsFrame.IgnoreListWindow:Hide()
+	FriendsFrameInset:SetPoint("TOPLEFT", 4, selectedView.insetTop)
+	FriendsFrameIcon:SetTexture(selectedView.icon)
+	FriendsFrame:SetTitle(selectedView.title)
+	selectedView.frame = selectedView.frame or selectedView.Create()
+	selectedView.frame:Show()
+	selectedView.Update()
+end
+
+local function SelectTab(tabIndex)
+	PanelTemplates_SetTab(tabContainer, tabIndex)
+	if tabIndex == selectedTab then
+		return
+	end
+	selectedTab = tabIndex
+	if not FriendsFrame:IsShown() then
+		ApplySelectedView()
+		return
+	end
+	FriendsFrame_Update()
+	if tabIndex == FRIENDS_TAB then
+		FriendsList_Update(true)
+	end
 end
 
 local function UpdateBottomTabs()
 	local showTabs = addon.IsEnabled() and addon.settings.bottomTabs and not FriendsFrameTab1:IsShown()
 	tabContainer:SetShown(showTabs)
-	if showTabs then
-		tabContainer.Tabs[GUILD_TAB].isDisabled = not IsInGuild() or nil
-		tabContainer.Tabs[RAID_TAB].isDisabled = not IsRaidAvailable() or nil
-		PanelTemplates_SetTab(tabContainer, FRIENDS_TAB)
+	for tabIndex, tab in ipairs(tabContainer.Tabs) do
+		tab.isDisabled = not IsTabAvailable(tabIndex) or nil
+	end
+	local canStayOnTab = showTabs and IsTabAvailable(selectedTab)
+	SelectTab(canStayOnTab and selectedTab or FRIENDS_TAB)
+end
+
+function addon.ShowTab(tabName)
+	local tabIndex = TAB_INDEXES[tabName]
+	if not IsTabAvailable(tabIndex) then
+		return
+	end
+	addon.ShowClassicWindow()
+	if FriendsFrame:IsShown() then
+		SelectTab(tabIndex)
+	end
+end
+
+function addon.ToggleTab(tabName)
+	if FriendsFrame:IsShown() and selectedTab == TAB_INDEXES[tabName] then
+		addon.HideClassicWindow()
+	else
+		addon.ShowTab(tabName)
 	end
 end
 
 local function BottomTab_OnClick(tab)
-	local openWindow = TAB_DEFINITIONS[tab:GetID()].openWindow
-	if not openWindow then
+	local tabIndex = tab:GetID()
+	if tabIndex == selectedTab then
+		return
+	end
+	if tabIndex ~= GUILD_TAB then
+		PlaySound(SOUNDKIT.IG_CHARACTER_INFO_TAB)
+		SelectTab(tabIndex)
 		return
 	end
 	if InCombatLockdown() then
@@ -49,7 +117,7 @@ local function BottomTab_OnClick(tab)
 	end
 	PlaySound(SOUNDKIT.IG_CHARACTER_INFO_TAB)
 	addon.HideClassicWindow()
-	openWindow()
+	ToggleGuildFrame()
 end
 
 local function BottomTab_OnEnter(tab)
@@ -86,6 +154,10 @@ function addon.CreateBottomTabs()
 	end
 
 	FriendsFrame:HookScript("OnShow", UpdateBottomTabs)
+	FriendsFrame:HookScript("OnHide", function()
+		SelectTab(FRIENDS_TAB)
+	end)
+	hooksecurefunc("FriendsFrame_Update", ApplySelectedView)
 	addon.OnOptionChanged("enabled", UpdateBottomTabs)
 	addon.OnOptionChanged("bottomTabs", UpdateBottomTabs)
 
